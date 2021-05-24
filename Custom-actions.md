@@ -2,6 +2,14 @@ One of the features of lir.nvim is that it allows you to easily define and map y
 
 NOTE: Feel free to add your own actions!
 
+## home()
+
+```lua
+local function home()
+  vim.cmd('edit ' .. vim.fn.expand('$HOME'))
+end
+```
+
 ## gomi()
 
 Use [b4b4r07/gomi](https://github.com/b4b4r07/gomi)
@@ -76,7 +84,7 @@ local function rename_and_jump()
 end
 ```
 
-## new_file_input()
+## input_newfile()
 
 * If the input value ends with `'/'`, the directory will be created and
 * If the input value contains `'/'`, and the directory does not exist, it will be created recursively
@@ -98,7 +106,7 @@ local need_confirm = function(filename)
   return false
 end
 
-local function newfile()
+local function input_newfile()
   local save_curdir = vim.fn.getcwd()
   lcd(lir.get_context().dir)
   local name = vim.fn.input('New file: ', '', 'file')
