@@ -99,11 +99,11 @@ local no_confirm_patterns = {
 
 local need_confirm = function(filename)
   for _, pattern in ipairs(no_confirm_patterns) do
-    if not filename:match(pattern) then
-      return true
+    if filename:match(pattern) then
+      return false
     end
   end
-  return false
+  return true
 end
 
 local function input_newfile()
