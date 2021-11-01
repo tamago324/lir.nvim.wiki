@@ -92,6 +92,15 @@ end
 * If the first string is `'.'` and show_hidden_files is false, set it to true and display it again.
 
 ```lua
+local lir = require('lir')
+local utils = lir.utils
+local config = lir.config
+local Path = require('plenary.path')
+
+local function lcd(path)
+  vim.cmd(string.format(':lcd %s', path))
+end
+
 local no_confirm_patterns = {
   '^LICENSE$',
   '^Makefile$'
