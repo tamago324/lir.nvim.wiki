@@ -4,6 +4,7 @@ use `LirSetTextFloatCurdirWindow` autocmd.
 ```lua
 function _G._LirSetTextFloatCurdirWindow()
   if vim.w.lir_is_float then
+    local lir_config = require('lir.config')
     local bufnr = vim.w.lir_curdir_win.bufnr
     if lir_config.values.show_hidden_files then
       vim.api.nvim_buf_set_extmark(bufnr, ns, 0, 1, {
