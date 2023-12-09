@@ -306,3 +306,27 @@ return function()
   }):find()
 end
 ```
+
+## filename_command()
+
+Populates command line with filename for ease of running command on files.
+
+Inspired by [vim-vinegar](https://github.com/tpope/vim-vinegar)
+
+```lua
+function filename_command()
+  local full_path, _ = lir.get_context():current().fullpath:gsub("//", "/"):gsub("\\\\", "\\")
+  local pwd = vim.fn.getcwd()
+  local final_path = full_path
+
+  if full_path:sub(1, pwd:len()) == pwd then
+    final_path = "."..full_path:sub(pwd:len()+1)
+  end
+
+  if final_path:find(' ') then
+    final_path = '"'..final_path..'"'
+  end
+
+  vim.api.nvim_input(string.format(": %s<C-b>", final_path))
+end
+```
