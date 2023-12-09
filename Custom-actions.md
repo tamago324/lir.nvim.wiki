@@ -314,7 +314,9 @@ Populates command line with filename for ease of running command on files.
 Inspired by [vim-vinegar](https://github.com/tpope/vim-vinegar)
 
 ```lua
-function filename_command()
+local lir = require'lir'
+
+local function filename_command()
   local full_path, _ = lir.get_context():current().fullpath:gsub("//", "/"):gsub("\\\\", "\\")
   local pwd = vim.fn.getcwd()
   local final_path = full_path
