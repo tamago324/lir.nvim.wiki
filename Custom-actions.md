@@ -337,7 +337,7 @@ end
 
 Open explorer
 
-```
+```lua
 local lir = require'lir'
 
 local explorer = function()
