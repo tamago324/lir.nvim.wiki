@@ -332,3 +332,23 @@ local function filename_command()
   vim.api.nvim_input(string.format(": %s<C-b>", final_path))
 end
 ```
+
+## explorer()
+
+Open explorer
+
+```
+local lir = require'lir'
+
+local explorer = function()
+	local ctx = lir.get_context()
+	if vim.fn.has("win64") == "1" then
+		vim.fn.system(string.format("start %s", ctx.dir))
+  elseif os.getenv('WSL_DISTRO_NAME') ~= '' then
+    local win_path = vim.fn.system({ "wslpath", "-w", ctx.dir })
+		vim.fn.systemlist({"explorer.exe", win_path})
+	else
+		vim.fn.system(string.format("xdg-open %s", ctx.dir))
+	end
+end
+```
